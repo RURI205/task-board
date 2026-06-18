@@ -20,9 +20,30 @@
 - コードを変更したら、その都度コミットして GitHub にプッシュすること。
 - コミットメッセージは変更内容を端的に表す日本語で記述すること。
 - 既存の未関連変更は巻き込まないこと。
-- プッシュ先リモート: `origin` (https://github.com/ruriyoshy-glitch/task-board2.git)
+- プッシュ先リモート: `origin` (https://github.com/RURI205/task-board.git)
 
 ## 検証
 
 - 変更した箇所に応じて、ビルド、テスト、型チェック、lint のいずれか適切なものを優先して実行する。
 - 検証が難しい場合は、その理由を明示する。
+
+## デプロイ先
+
+- GitHub Pages: https://ruri205.github.io/task-board/
+- `main` ブランチへのプッシュで GitHub Actions が自動デプロイする。
+
+## 技術スタック
+
+- **フレームワーク**: React 18
+- **ビルドツール**: Vite 5
+- **言語**: JavaScript (JSX)
+- **スタイル**: CSS Modules ではなく通常の CSS ファイル（`App.css`, `index.css`）
+- **状態管理**: React `useState` / `useEffect`（外部ライブラリなし）
+- **永続化**: `localStorage`
+
+## コンポーネント命名規約
+
+- コンポーネントファイル名はパスカルケース（例: `App.jsx`）
+- コンポーネント関数名もパスカルケース（例: `export default function App()`）
+- CSS クラス名はケバブケース（例: `task-item`, `add-btn`）
+- イベントハンドラ関数名は `handleXxx` または動詞で始める（例: `handleKeyDown`, `addTask`）
